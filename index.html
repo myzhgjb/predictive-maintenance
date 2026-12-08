@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设备预测性维护助手 · 企业智能体演示</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:#0ea5e9;--accent-dark:#0ea5e9;--accent-soft:#0ea5e918}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">⚙️</div>
+    <div><h1>设备预测性维护助手<span class="beta">演示 Demo</span></h1>
+      <p>读懂设备心跳，在故障发生前开口</p></div>
+  </div>
+  <div class="badges"><span class="badge">智能制造</span>
+    <span class="badge alt">知识整合</span>
+    <span class="badge">前端交互演示 · 数据为模拟样例</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="dashboard">📊 工作台</button>
+  <button class="tab" data-view="chat">💬 智能对话</button>
+  <button class="tab" data-view="workflow">🔄 任务流</button>
+  <button class="tab" data-view="knowledge">📚 知识库</button>
+  <button class="tab" data-view="audit">📜 审计日志</button>
+</nav>
+
+<main>
+<section class="view active" id="view-dashboard">
+  <h2 class="sec-title">核心指标</h2>
+  <div class="kpis">
+      <div class="kpi"><div class="kpi-label">在线监测设备</div>
+        <div class="kpi-value">1,248 台</div><div class="kpi-change">+36 本月</div></div>
+      <div class="kpi"><div class="kpi-label">预警准确率</div>
+        <div class="kpi-value">92.4%</div><div class="kpi-change">+3.1%</div></div>
+      <div class="kpi"><div class="kpi-label">本月避免停机</div>
+        <div class="kpi-value">37 次</div><div class="kpi-change">≈ 216 万元</div></div>
+      <div class="kpi"><div class="kpi-label">平均提前预警</div>
+        <div class="kpi-value">6.8 天</div><div class="kpi-change">↑ 2.3 天</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>业务数据概览 <span class="pill">实时模拟</span></h3>
+      <table><thead><tr><th>设备编号</th><th>健康度</th><th>主要异常</th><th>建议动作</th></tr></thead><tbody>
+        <tr><td>CNC-204</td><td>42</td><td>轴承磨损</td><td>48h 内检修</td></tr>
+        <tr><td>HP-12</td><td>61</td><td>油温偏高</td><td>换油 + 检查冷却</td></tr>
+        <tr><td>CV-08</td><td>68</td><td>滚筒异响</td><td>润滑保养</td></tr>
+        <tr><td>ROB-17</td><td>79</td><td>关节抖动</td><td>观察</td></tr>
+        <tr><td>PMP-05</td><td>86</td><td>正常</td><td>例行巡检</td></tr>
+      </tbody></table></div>
+    <div>
+      <div class="card"><h3>Agent 能力</h3><div class="cap-list">
+        <span class="cap">阈值告警</span>
+        <span class="cap">剩余寿命预测</span>
+        <span class="cap">工单自动生成</span>
+      </div><h3>快捷操作</h3><div class="quick">
+        <button data-quick="立即生成今日分析报告">立即生成今日分析报告 →</button>
+        <button data-quick="查看全部异常与待办">查看全部异常与待办 →</button>
+        <button data-quick="导出可溯源结果清单">导出可溯源结果清单 →</button>
+        <button data-quick="切换为自动执行模式">切换为自动执行模式 →</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-chat">
+  <h2 class="sec-title">智能对话 · 点击问题查看带引用的回答</h2>
+  <div class="chat-layout">
+    <div class="qa-list"><h3>试试这些问题</h3><div id="qlist"></div></div>
+    <div class="chat-box">
+      <div class="chat-head"><span class="status-dot"></span>
+        设备预测性维护助手 <span class="pill">在线 · 引用可溯源</span></div>
+      <div class="chat-body" id="chatbody">
+        <div class="empty">👈 点击左侧问题，查看 Agent 如何结合知识库作答</div>
+      </div>
+      <div class="chat-foot"><span>演示环境：回答来自预置业务样例，非真实模型调用</span>
+        <span id="chatcount">0 轮对话</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-workflow">
+  <h2 class="sec-title">任务执行流 · 点击环节展开详情</h2>
+  <div class="card"><div class="flow" id="flow"></div></div>
+</section>
+
+<section class="view" id="view-knowledge">
+  <h2 class="sec-title">企业知识空间 · 按部门与岗位隔离</h2>
+  <div class="card">
+    <input class="search" id="docsearch" placeholder="搜索文档名称，例如：手册 / 规范 / 2026">
+    <div class="doc-grid" id="docgrid">
+        <div class="doc" data-name="设备振动监测标准.pdf"><div class="doc-icon">📄</div>
+          <div class="doc-name">设备振动监测标准.pdf</div>
+          <div class="doc-meta"><span>128 片段</span><span>2026-11-20</span></div></div>
+        <div class="doc" data-name="CNC 设备维护手册.docx"><div class="doc-icon">📄</div>
+          <div class="doc-name">CNC 设备维护手册.docx</div>
+          <div class="doc-meta"><span>96 片段</span><span>2026-10-14</span></div></div>
+        <div class="doc" data-name="故障案例库 2026.xlsx"><div class="doc-icon">📄</div>
+          <div class="doc-name">故障案例库 2026.xlsx</div>
+          <div class="doc-meta"><span>342 片段</span><span>2026-12-01</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-audit">
+  <h2 class="sec-title">操作审计 · 全链路可追溯</h2>
+  <div class="card"><ul class="audit" id="auditlist"></ul></div>
+</section>
+</main>
+
+<footer>设备预测性维护助手 · 企业智能体前端交互演示 · 纯静态实现，无后端依赖</footer>
+<div class="toast" id="toast"></div>
+<script>
+const PROJECT = {
+  "name": "设备预测性维护助手",
+  "chats": [
+    [
+      "3 号产线 CNC-204 最近振动异常吗？",
+      "CNC-204 近 7 日振动 RMS 由 1.2 mm/s 升至 3.8 mm/s，超过 ISO 10816 B 区阈值。结合主轴温度上升 4.2℃，判断为轴承早期磨损。建议 48 小时内安排检修，避免非计划停机。",
+      "《设备振动监测标准》4.2 条 · 工单 WO-20261128-037"
+    ],
+    [
+      "本周需要优先处理哪些设备？",
+      "按风险评分排序：① CNC-204（87 分，轴承磨损）② 液压机 HP-12（74 分，油温偏高）③ 传送带 CV-08（68 分，滚筒异响）。已生成检修工单草案，待您确认后下发。",
+      "风险模型 v3.2 · 近 30 日传感器数据"
+    ],
+    [
+      "CNC-204 的历史维修记录？",
+      "近 12 个月维修 3 次：2026-03 更换主轴轴承、2026-07 校准导轨、2026-10 更换冷却泵。平均维修间隔 4.2 个月，短于同型号设备均值 6.8 个月，建议纳入重点观察清单。",
+      "设备台账 EQ-CNC-204 · 维修工单库"
+    ]
+  ],
+  "steps": [
+    [
+      "传感器采集",
+      "完成",
+      "振动 / 温度 / 电流，15 分钟粒度"
+    ],
+    [
+      "特征提取",
+      "完成",
+      "RMS、峭度、包络谱等 18 项特征"
+    ],
+    [
+      "异常检测",
+      "完成",
+      "对照 ISO 10816 与基线模型"
+    ],
+    [
+      "风险评分",
+      "完成",
+      "健康度 42/100，风险等级 HIGH"
+    ],
+    [
+      "检修工单",
+      "待审批",
+      "草案已生成，等待设备主管确认"
+    ]
+  ],
+  "features": [
+    "阈值告警",
+    "剩余寿命预测",
+    "工单自动生成"
+  ],
+  "domain": "智能制造"
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* 视图切换 */
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.remove('active'));
+  $$('.view').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('#view-' + t.dataset.view).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+/* 问题列表与对话 */
+let rounds = 0;
+PROJECT.chats.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'qbtn'; b.textContent = c[0]; b.dataset.i = i;
+  b.onclick = () => ask(i, b);
+  $('#qlist').appendChild(b);
+});
+
+function ask(i, btn) {
+  $$('.qbtn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const box = $('#chatbody');
+  if (box.querySelector('.empty')) box.innerHTML = '';
+  const [q, a, src] = PROJECT.chats[i];
+  box.insertAdjacentHTML('beforeend',
+    `<div class="msg user"><div class="avatar">我</div><div class="bubble">${q}</div></div>`);
+  const wrap = document.createElement('div');
+  wrap.className = 'msg';
+  wrap.innerHTML = `<div class="avatar">🤖</div><div class="bubble"><span class="ans"></span>
+    <span class="source">📎 引用来源：${src}</span></div>`;
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  const target = wrap.querySelector('.ans');
+  let n = 0;
+  const timer = setInterval(() => {
+    n += 3; target.textContent = a.slice(0, n);
+    box.scrollTop = box.scrollHeight;
+    if (n >= a.length) clearInterval(timer);
+  }, 12);
+  rounds++;
+  $('#chatcount').textContent = rounds + ' 轮对话';
+}
+
+/* 任务流 */
+PROJECT.steps.forEach((s, i) => {
+  const cls = s[1] === '完成' ? 'done' : (s[1].includes('待') ? 'pending' : '');
+  const el = document.createElement('div');
+  el.className = 'step ' + cls;
+  el.innerHTML = `<div class="step-dot">${cls === 'done' ? '✓' : (i+1)}</div>
+    <div class="step-body"><div class="step-name"><span>${s[0]}</span>
+      <span class="pill ${cls === 'done' ? 'ok' : (cls === 'pending' ? 'warn' : '')}">${s[1]}</span></div>
+      <div class="step-detail">${s[2]}</div></div>`;
+  el.onclick = () => el.classList.toggle('open');
+  $('#flow').appendChild(el);
+});
+
+/* 知识库搜索 */
+$('#docsearch').oninput = e => {
+  const k = e.target.value.trim().toLowerCase();
+  $$('.doc').forEach(d => d.style.display =
+    d.dataset.name.toLowerCase().includes(k) ? '' : 'none');
+};
+
+/* 快捷操作 / Toast */
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+$$('.quick button').forEach(b => b.onclick = () => toast('✅ ' + b.dataset.quick + '：演示环境已模拟执行'));
+
+/* 审计日志 */
+const auditEvents = [
+  ['14:02:18', '任务触发', PROJECT.name + ' 收到处理请求'],
+  ['14:02:19', '权限校验', '已验证部门与岗位可见范围'],
+  ['14:02:21', '知识检索', '命中企业知识空间 ' + PROJECT.docs.length + ' 份文档'],
+  ['14:02:24', '规则执行', '业务规则与约束校验完成'],
+  ['14:02:26', '人工门禁', '高风险动作进入待确认队列'],
+  ['14:02:27', '结果留痕', '输入输出写入审计日志（模拟）'],
+];
+auditEvents.forEach(e => {
+  $('#auditlist').insertAdjacentHTML('beforeend',
+    `<li><time>${e[0]}</time><span class="tag">${e[1]}</span><span>${e[2]}</span></li>`);
+});
+</script>
+</body>
+</html>
